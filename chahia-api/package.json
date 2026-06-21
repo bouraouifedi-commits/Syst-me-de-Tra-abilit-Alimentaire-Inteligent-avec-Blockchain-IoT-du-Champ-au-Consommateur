@@ -1,0 +1,27 @@
+{
+  "name": "chahia-api",
+  "version": "1.0.0",
+  "type": "module",
+  "main": "index.js",
+  "scripts": {
+    "broker": "cd /d \"C:\\Program Files\\mosquitto\" && mosquitto.exe -c \"C:\\Users\\Fedi\\hardhat-example\\chahia-api\\config\\mosquitto.conf\" -v -p 1883",
+    "api": "node index.js",
+    "start": "concurrently -k -n \"MQTT,API\" -c \"cyan,green\" \"npm run broker\" \"npm run api\""
+  },
+  "dependencies": {
+    "@openzeppelin/contracts": "^5.6.1",
+    "axios": "^1.13.6",
+    "cors": "^2.8.6",
+    "dotenv": "^17.3.1",
+    "ethers": "^6.16.0",
+    "express": "^5.2.1",
+    "form-data": "^4.0.5",
+    "mongoose": "^8.23.0",
+    "mqtt": "^5.15.0",
+    "multer": "^2.0.2",
+    "web3": "^4.16.0"
+  },
+  "devDependencies": {
+    "concurrently": "^9.2.1"
+  }
+}
